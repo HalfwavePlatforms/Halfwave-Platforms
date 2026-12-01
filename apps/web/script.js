@@ -50,10 +50,10 @@ const timeline = [
 ];
 
 const team = [
-  {name:"Deepak GM", role:"Founder & Full Stack Developer", bio:"Leads product strategy, software architecture, AI integration, and full-stack development across Halfwave Platforms.", image:"deepak-gm.jpg"},
-  {name:"Dhyan K", role:"AI/ML Engineer", bio:"Builds intelligent machine learning models, automation systems, and data-driven solutions."},
-  {name:"Aneesh Nagesh", role:"Creative Designer", bio:"Designs intuitive user experiences, brand identities, graphics, and visual design systems."},
-  {name:"Tharun Kumar SV", role:"Chief Marketing Officer", bio:"Drives marketing strategy, brand growth, market positioning, and studio partnerships."}
+  {name:"Deepak GM", role:"Co-Founder & CEO", bio:"Leads product strategy, software architecture, AI integration, and full-stack development across Halfwave Platforms.", image:"deepak-gm.jpg", url:"https://deepakgm.vercel.app/"},
+  {name:"Dhyan K", role:"Co-Founder, CTO & AI/ML Engineer", bio:"Builds intelligent machine learning models, automation systems, and data-driven solutions."},
+  {name:"Darshan BV", role:"Co-Founder & Full Stack Architect", bio:"Architects scalable full-stack systems, cloud backends, and end-to-end web platforms across Halfwave Platforms.", image:"darshan-bv.jpg"},
+  {name:"Tharun Kumar SV", role:"Chief Marketing Officer", bio:"Drives marketing strategy, brand growth, market positioning, and studio partnerships.", image:"tharun-kumar-sv.jpg"}
 ];
 
 const jobs = [
@@ -217,8 +217,14 @@ timeline.forEach(t => {
 const teamGrid = document.getElementById('teamGrid');
 team.forEach(m => {
   const initials = m.name.split(' ').map(w => w[0]).join('');
-  const card = document.createElement('div');
-  card.className = 'team-card reveal';
+  const card = document.createElement(m.url ? 'a' : 'div');
+  card.className = m.url ? 'team-card team-card-link reveal' : 'team-card reveal';
+  if (m.url) {
+    card.href = m.url;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    card.setAttribute('aria-label', `${m.name} — ${m.role} (opens portfolio in new tab)`);
+  }
   const avatarContent = m.image
     ? `<img src="${m.image}" alt="${m.name}" loading="lazy" />`
     : `<span class="initials">${initials}</span>`;
@@ -492,8 +498,8 @@ function getBotResponse(userText) {
   if (query.includes('cloud') || query.includes('ai') || query.includes('deploy')) {
     return "Our Cloud & AI stack combines automated LLM orchestration, Docker/Kubernetes containerization, and enterprise AWS/Azure CI/CD delivery.";
   }
-  if (query.includes('team') || query.includes('founder') || query.includes('deepak')) {
-    return "Halfwave Platforms is founded by Deepak GM (Software Architect & Lead Full Stack Developer) alongside AI engineers and creative designers.";
+  if (query.includes('team') || query.includes('founder') || query.includes('deepak') || query.includes('dhyan') || query.includes('darshan') || query.includes('tharun')) {
+    return "Halfwave Platforms is led by Deepak GM (Co-Founder & CEO), Dhyan K (Co-Founder, CTO & AI/ML Engineer), Darshan BV (Co-Founder & Full Stack Architect), and Tharun Kumar SV (Chief Marketing Officer).";
   }
   return "Halfwave Platforms combines engineering rigor with modern AI to build measurable digital products. Feel free to reach out via our contact section!";
 }
