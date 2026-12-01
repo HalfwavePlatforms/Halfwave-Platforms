@@ -53,7 +53,7 @@ const team = [
   {name:"Deepak GM", role:"Co-Founder & CEO", bio:"Leads product strategy, software architecture, AI integration, and full-stack development across Halfwave Platforms.", image:"deepak-gm.jpg", url:"https://deepakgm.vercel.app/"},
   {name:"Dhyan K", role:"Co-Founder & AI/ML Engineer", bio:"Builds intelligent machine learning models, automation systems, and data-driven solutions."},
   {name:"Darshan BV", role:"Co-Founder & Full Stack Architect", bio:"Architects scalable full-stack systems, cloud backends, and end-to-end web platforms across Halfwave Platforms.", image:"darshan-bv.jpg"},
-  {name:"Tharun Kumar SV", role:"Co-Founder & CMO", bio:"Drives marketing strategy, brand growth, market positioning, and studio partnerships.", image:"tharun-kumar-sv.jpg"}
+  {name:"Tharun Kumar SV", role:"Co-Founder & CMO", bio:"Drives marketing strategy, brand growth, market positioning, and studio partnerships.", image:"tharun-kumar-sv.jpg", imagePosition:"center 40%", imageScale:"1.2"}
 ];
 
 const jobs = [
@@ -225,8 +225,11 @@ team.forEach(m => {
     card.rel = 'noopener noreferrer';
     card.setAttribute('aria-label', `${m.name} — ${m.role} (opens portfolio in new tab)`);
   }
+  const avatarStyle = m.imagePosition
+    ? ` style="object-position: ${m.imagePosition};${m.imageScale ? ` transform: scale(${m.imageScale}); transform-origin: ${m.imagePosition};` : ''}"`
+    : '';
   const avatarContent = m.image
-    ? `<img src="${m.image}" alt="${m.name}" loading="lazy" />`
+    ? `<img src="${m.image}" alt="${m.name}" loading="lazy"${avatarStyle} />`
     : `<span class="initials">${initials}</span>`;
 
   card.innerHTML = `
