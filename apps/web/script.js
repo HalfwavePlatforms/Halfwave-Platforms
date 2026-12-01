@@ -51,7 +51,7 @@ const timeline = [
 
 const team = [
   {name:"Deepak GM", role:"Co-Founder & CEO", bio:"Leads product strategy, software architecture, AI integration, and full-stack development across Halfwave Platforms.", image:"deepak-gm.jpg", url:"https://deepakgm.vercel.app/"},
-  {name:"Dhyan K", role:"Co-Founder & AI/ML Engineer", bio:"Builds intelligent machine learning models, automation systems, and data-driven solutions."},
+  {name:"Dhyan K", role:"Co-Founder & AI/ML Engineer", bio:"Builds intelligent machine learning models, automation systems, and data-driven solutions.", image:"dhyan-k.jpg"},
   {name:"Darshan BV", role:"Co-Founder & Full Stack Architect", bio:"Architects scalable full-stack systems, cloud backends, and end-to-end web platforms across Halfwave Platforms.", image:"darshan-bv.jpg"},
   {name:"Tharun Kumar SV", role:"Co-Founder & CMO", bio:"Drives marketing strategy, brand growth, market positioning, and studio partnerships.", image:"tharun-kumar-sv.jpg", imagePosition:"center 40%", imageScale:"1.2"}
 ];
