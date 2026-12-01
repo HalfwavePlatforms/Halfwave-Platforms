@@ -51,9 +51,9 @@ const timeline = [
 
 const team = [
   {name:"Deepak GM", role:"Co-Founder & CEO", bio:"Leads product strategy, software architecture, AI integration, and full-stack development across Halfwave Platforms.", image:"deepak-gm.jpg", url:"https://deepakgm.vercel.app/"},
-  {name:"Dhyan K", role:"Co-Founder, CTO & AI/ML Engineer", bio:"Builds intelligent machine learning models, automation systems, and data-driven solutions."},
+  {name:"Dhyan K", role:"Co-Founder & AI/ML Engineer", bio:"Builds intelligent machine learning models, automation systems, and data-driven solutions."},
   {name:"Darshan BV", role:"Co-Founder & Full Stack Architect", bio:"Architects scalable full-stack systems, cloud backends, and end-to-end web platforms across Halfwave Platforms.", image:"darshan-bv.jpg"},
-  {name:"Tharun Kumar SV", role:"Chief Marketing Officer", bio:"Drives marketing strategy, brand growth, market positioning, and studio partnerships.", image:"tharun-kumar-sv.jpg"}
+  {name:"Tharun Kumar SV", role:"Co-Founder & CMO", bio:"Drives marketing strategy, brand growth, market positioning, and studio partnerships.", image:"tharun-kumar-sv.jpg"}
 ];
 
 const jobs = [
@@ -499,7 +499,7 @@ function getBotResponse(userText) {
     return "Our Cloud & AI stack combines automated LLM orchestration, Docker/Kubernetes containerization, and enterprise AWS/Azure CI/CD delivery.";
   }
   if (query.includes('team') || query.includes('founder') || query.includes('deepak') || query.includes('dhyan') || query.includes('darshan') || query.includes('tharun')) {
-    return "Halfwave Platforms is led by Deepak GM (Co-Founder & CEO), Dhyan K (Co-Founder, CTO & AI/ML Engineer), Darshan BV (Co-Founder & Full Stack Architect), and Tharun Kumar SV (Chief Marketing Officer).";
+    return "Halfwave Platforms is led by Deepak GM (Co-Founder & CEO), Dhyan K (Co-Founder & AI/ML Engineer), Darshan BV (Co-Founder & Full Stack Architect), and Tharun Kumar SV (Co-Founder & CMO).";
   }
   return "Halfwave Platforms combines engineering rigor with modern AI to build measurable digital products. Feel free to reach out via our contact section!";
 }
